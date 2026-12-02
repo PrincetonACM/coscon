@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COSCON 2026 Leaderboard</title>
+  <style>
+    :root { color-scheme: dark; font-family: Lato, system-ui, sans-serif; }
+    body { background: #121212; color: #fff; margin: 0; }
+    main { max-width: 44rem; margin: 0 auto; padding: 3rem 1rem; }
+    h1 { margin: 0 0 1.5rem; text-align: center; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.85rem 0.7rem; text-align: left; border-bottom: 1px solid #383838; }
+    thead th { color: #ffc894; }
+    td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td:nth-child(2) { overflow-wrap: anywhere; }
+    p { color: #c7c7c7; line-height: 1.5; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>COSCON 2026 Live Leaderboard</h1>
+    <p id="status" role="status">Loading standings…</p>
+    <table aria-label="Contest standings" hidden>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">Points</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p>Grading may take time. Let us know in Discord if a score seems to be missing.</p>
+  </main>
+  <script>
+    const table = document.querySelector("table");
+    const status = document.querySelector("#status");
+
+    async function refreshStandings() {
+      try {
+        const response = await fetch("./leaderboard-scores.json", {cache: "no-store"});
+        if (response.status === 404 && table.hidden) {
+          status.textContent = "Standings will appear once scores are published.";
+          return;
+        }
+        if (!response.ok) throw new Error("Scores unavailable");
+        const {standings} = await response.json();
+        const rows = document.createDocumentFragment();
+        for (const {rank, team, points} of standings) {
+          const row = document.createElement("tr");
+          for (const value of [rank, team, points]) row.insertCell().textContent = value;
+          rows.append(row);
+        }
+        table.tBodies[0].replaceChildren(rows);
+        table.hidden = standings.length === 0;
+        status.textContent = standings.length ? "" : "No scored teams yet.";
+      } catch {
+        status.textContent = table.hidden
+          ? "Leaderboard scores are unavailable. Retrying shortly."
+          : "Could not refresh scores. Showing the last update.";
+      }
+    }
+
+    refreshStandings();
+    window.setInterval(refreshStandings, 60_000);
+  </script>
+</body>
+</html>
