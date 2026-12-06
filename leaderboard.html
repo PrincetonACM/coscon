@@ -78,6 +78,27 @@
         const status = document.querySelector("#status");
         const updated = document.querySelector("#updated");
 
+        function publicStandings(columns, standings) {
+            const hiddenTeams = new Set(["TEAM-000", "TEAM-007"]);
+            const problem6Column = columns.indexOf("6");
+            const visible = standings.filter(({team}) => !hiddenTeams.has(team)).map(entry => {
+                const excludedScore = entry.team === "TEAM-076" ? entry.scores[problem6Column] : null;
+                if (!Number(excludedScore)) return {...entry, displayPoints: entry.points};
+
+                const precision = Math.max(2, ...[entry.points, excludedScore]
+                    .map(value => String(value).split(".")[1]?.length ?? 0));
+                const displayPoints = (Number(entry.points) - Number(excludedScore)).toFixed(precision);
+                return {...entry, displayPoints, excludesProblem6: true};
+            }).sort((a, b) => Number(b.displayPoints) - Number(a.displayPoints) || a.rank - b.rank);
+            let displayRank = 0;
+            return visible.map((entry, index) => {
+                const previous = visible[index - 1];
+                if (!previous || previous.rank !== entry.rank ||
+                    Number(previous.displayPoints) !== Number(entry.displayPoints)) displayRank = index + 1;
+                return {...entry, displayRank};
+            });
+        }
+
         async function refreshStandings() {
             try {
                 const response = await fetch(feed, {cache: "no-store", credentials: "omit"});
@@ -90,9 +111,7 @@
                 }
                 if (!response.ok) throw new Error("Scores unavailable");
                 const {columns, standings} = await response.json();
-                const hiddenTeams = new Set(["TEAM-000", "TEAM-007"]);
-                const hiddenRanks = standings.filter(({team}) => hiddenTeams.has(team)).map(({rank}) => rank);
-                const rankedTeams = standings.filter(({team}) => !hiddenTeams.has(team));
+                const rankedTeams = publicStandings(columns, standings);
                 const heading = document.createElement("tr");
                 const labels = columns.map(column => column === "Problem B: COSCON Score Prediction" ? "B" : column);
                 for (const value of ["Rank", "Team ID", "Team Name", ...labels, "Total"]) {
@@ -102,12 +121,14 @@
                     heading.append(cell);
                 }
                 const rows = document.createDocumentFragment();
-                for (const {rank, team, team_name, scores, points} of rankedTeams) {
+                for (const {displayRank, team, team_name, scores, displayPoints, excludesProblem6} of rankedTeams) {
                     const row = document.createElement("tr");
-                    const displayRank = rank - hiddenRanks.filter(hiddenRank => hiddenRank < rank).length;
-                    for (const value of [displayRank, team, team_name, ...scores, points]) {
+                    for (const value of [displayRank, team, team_name, ...scores]) {
                         row.insertCell().textContent = value ?? "";
                     }
+                    const total = row.insertCell();
+                    total.textContent = displayPoints;
+                    if (excludesProblem6) total.title = "Displayed total excludes Problem 6.";
                     rows.append(row);
                 }
                 table.tHead.replaceChildren(heading);
