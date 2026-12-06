@@ -53,11 +53,6 @@
         #status:empty { display: none; }
         .data-links a { color: #9bc8ff; }
         #updated { color: #ccc; font-size: 14px; }
-        .scoreboard-nav { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 24px 16px; }
-        .scoreboard-nav a { color: #fff; background: #242424; border: 1px solid #777;
-            padding: 8px 14px; border-radius: 6px; text-decoration: none; }
-        .scoreboard-nav [aria-current="page"] { background: #d6e8ff; border-color: #d6e8ff; color: #102a43; }
-        .challenge-panel { text-align: center; max-width: 40rem; margin: 24px auto; padding: 0 16px; }
     </style>
 </head>
 <body>
@@ -65,32 +60,17 @@
         <h1>COSCON 2026 Live Leaderboard</h1>
         <p>Note: There may be delays in grading submissions. If you feel like a substantial
             amount of time has passed since you submitted, please let us know in Discord</p>
-    </div>
-    <nav class="scoreboard-nav" aria-label="Scoreboards">
-        <a href="#main">Main Contest</a>
-        <a href="#trading">Trading Challenge</a>
-        <a href="#prediction">Score Prediction</a>
-    </nav>
-    <section id="main" aria-label="Main contest standings">
-        <p id="updated" class="challenge-panel" hidden></p>
-        <p id="status" role="status">Loading standings…</p>
-        <div class="container">
-            <table id="data-table" aria-label="Contest standings" hidden>
-                <thead></thead>
-                <tbody></tbody>
-            </table>
-        </div>
-    </section>
-    <section id="trading" class="challenge-panel" hidden>
-        <h2>Trading Challenge</h2>
-        <p>Trading standings have not been published yet.</p>
-    </section>
-    <section id="prediction" class="challenge-panel" hidden>
-        <h2>Score Prediction</h2>
-        <p class="data-links"><a href="https://coscon-teams-yox36uhdaq-uc.a.run.app/prediction">Open prediction data</a>
+        <p class="data-links"><a href="https://coscon-teams-yox36uhdaq-uc.a.run.app/prediction">Score prediction data</a>
             · <a href="prediction-data.md">Feed README</a></p>
-        <p>Prediction standings are published after judging.</p>
-    </section>
+        <p id="updated" hidden></p>
+    </div>
+    <p id="status" role="status">Loading standings…</p>
+    <div class="container">
+        <table id="data-table" aria-label="Contest standings" hidden>
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </div>
 
     <script>
         const feed = "https://storage.googleapis.com/coscon-2026-submissions-leaderboard/leaderboard-scores.json";
@@ -143,20 +123,6 @@
             }
         }
 
-        function showScoreboard() {
-            const tabs = ["main", "trading", "prediction"];
-            const requested = location.hash.slice(1);
-            const selected = tabs.includes(requested) ? requested : "main";
-            for (const tab of tabs) {
-                document.getElementById(tab).hidden = tab !== selected;
-                const link = document.querySelector(`.scoreboard-nav [href="#${tab}"]`);
-                if (tab === selected) link.setAttribute("aria-current", "page");
-                else link.removeAttribute("aria-current");
-            }
-        }
-
-        window.addEventListener("hashchange", showScoreboard);
-        showScoreboard();
         refreshStandings();
         window.setInterval(refreshStandings, 60_000);
     </script>
