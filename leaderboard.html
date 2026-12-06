@@ -92,16 +92,17 @@
                 const {columns, standings} = await response.json();
                 const rankedTeams = standings.filter(({team}) => team !== "TEAM-000");
                 const heading = document.createElement("tr");
-                for (const value of ["Rank", "Team ID", ...columns, "Total"]) {
+                const labels = columns.map(column => column === "Problem B: COSCON Score Prediction" ? "B" : column);
+                for (const value of ["Rank", "Team ID", "Team Name", ...labels, "Total"]) {
                     const cell = document.createElement("th");
                     cell.scope = "col";
                     cell.textContent = value;
                     heading.append(cell);
                 }
                 const rows = document.createDocumentFragment();
-                for (const {rank, team, scores, points} of rankedTeams) {
+                for (const {rank, team, team_name, scores, points} of rankedTeams) {
                     const row = document.createElement("tr");
-                    for (const value of [rank, team, ...scores, points]) {
+                    for (const value of [rank, team, team_name, ...scores, points]) {
                         row.insertCell().textContent = value ?? "";
                     }
                     rows.append(row);
