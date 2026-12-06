@@ -82,6 +82,21 @@
             const hiddenTeams = new Set(["TEAM-000", "TEAM-007"]);
             const problem6Column = columns.indexOf("6");
             const displayDeductions = {"TEAM-043": 5};
+            const tangerine = standings.find(({team}) => team === "TEAM-060");
+            const fingerLime = standings.find(({team}) => team === "TEAM-085");
+            const combined = tangerine && fingerLime;
+            if (combined) {
+                hiddenTeams.add(tangerine.team);
+                const scores = fingerLime.scores.map((score, index) => {
+                    const other = tangerine.scores[index];
+                    if (score == null) return other;
+                    if (other == null) return score;
+                    return Number(other) > Number(score) ? other : score;
+                });
+                const precision = Math.max(2, ...scores.map(value => String(value).split(".")[1]?.length ?? 0));
+                const points = scores.reduce((sum, value) => sum + Number(value || 0), 0).toFixed(precision);
+                standings = standings.map(row => row.team === fingerLime.team ? {...row, scores, points} : row);
+            }
             const visible = standings.filter(({team}) => !hiddenTeams.has(team)).map(entry => {
                 const deduction = entry.team === "TEAM-076" ? entry.scores[problem6Column] : displayDeductions[entry.team];
                 if (!Number(deduction)) return {...entry, displayPoints: entry.points};
