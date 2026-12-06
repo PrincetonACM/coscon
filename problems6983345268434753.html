@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>COSCON 2026 Problems</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/themes/light.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/shoelace-autoloader.js"></script>
+  <style>
+    body { margin: 0 5% 1rem; padding: 0 5% 1rem; }
+    sl-badge[variant="purple"]::part(base) { background: #620080; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Main navigation">
+    <div class="container-fluid" id="navbar-placeholder"></div>
+  </nav>
+  <script>
+    fetch('./navbar.html')
+      .then(response => response.ok ? response.text() : '')
+      .then(html => {
+        const navbar = document.getElementById('navbar-placeholder');
+        navbar.innerHTML = html;
+        const dropdown = document.getElementById('archive-dropdown');
+        dropdown?.addEventListener('mouseenter', () => dropdown.show());
+        dropdown?.addEventListener('mouseleave', () => dropdown.hide());
+        dropdown?.addEventListener('sl-select', event => {
+          window.location.href = event.detail.item.value;
+        });
+      });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js" integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuqHAJz8+BrxE/N" crossorigin="anonymous"></script>
+  <header class="my-4">
+    <img src="./Header.png" class="img-fluid w-100" alt="Princeton Computer Science Contest, Fall 2026">
+  </header>
+  <main>
+    <h1 class="h3">COSCON 2026 Problems</h1>
+    <p>There are <strong>12 problems</strong> worth <strong>231 points</strong> in total.</p>
+    <p>Use your team ID to submit online and check scores in the <a href="https://coscon-teams-yox36uhdaq-uc.a.run.app/" target="_blank" rel="noopener">participant portal</a>.</p>
+    <section class="mt-4">
+      <h2 class="h4">Problem 1: Decrypting the Message [5 points]</h2>
+      <p>Tags: <sl-badge variant="warning" pill>Programming</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 2: AI-Secure Cryptography [10 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>General</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 3: Lawnparties [15 points]</h2>
+      <p>Tags: <sl-badge variant="warning" pill>Programming</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 4: Amaze, amaze, amaze! [25 points]</h2>
+      <p>Tags: <sl-badge variant="purple" pill>Cryptography</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 5: LSB Radio [20 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>Capture the Flag</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 6: Predict the Energy! [20 points]</h2>
+      <p>Tags: <sl-badge variant="success" pill>Machine Learning</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 7: One max Too Many [23 points]</h2>
+      <p>Tags: <sl-badge variant="primary" pill>Theory</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 8: An Introduction to Discrete Logarithm Cryptography [28 points]</h2>
+      <p>Tags: <sl-badge variant="primary" pill>Theory</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 9: Snow Byte [20 points]</h2>
+      <p>Tags: <sl-badge variant="success" pill>Reinforcement Learning</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 10: Creating a Serialization Library via Reflection [25 points]</h2>
+      <p>Tags: <sl-badge variant="danger" pill>Systems</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem A: Fish Ponds [20 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>Trading</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem B: Score Prediction [20 points]</h2>
+      <p>Tags: <sl-badge variant="purple" pill>Forecasting</sl-badge></p>
+    </section>
+  </main>
+  <footer class="mt-5">
+    <hr>
+    <img src="./Footer.png?v=2026-12-02" class="img-fluid w-100" alt="COSCON 2026 sponsors and contributors">
+  </footer>
+</body>
+</html>
