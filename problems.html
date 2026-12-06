@@ -1,75 +1,110 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>COSCON 2026</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/themes/light.css" />
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/shoelace-autoloader.js"></script>
-
-    <style>
-        body {
-            margin: 0 5% 1rem 5%;
-            padding: 0 5% 1rem 5%;
-        }
-
-        sl-badge[variant="purple"]::part(base) {
-            background-color: #620080;
-            color: white;
-            border: none;
-        }
-    </style>
-  </head>
-  <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-      <div class="container-fluid" id="navbar-placeholder"></div>
-    </nav>
-
-    <script>
-      fetch('./navbar.html', { cache: 'no-cache' })
-        .then(response => response.text())
-        .then(data => {
-          document.getElementById('navbar-placeholder').innerHTML = data;
-          const dropdown = document.getElementById('archive-dropdown');
-          dropdown.addEventListener('mouseenter', () => {
-              dropdown.show();
-          });
-          dropdown.addEventListener('mouseleave', () => {
-              dropdown.hide();
-          });
-          dropdown.addEventListener('sl-select', (event) => {
-              window.location.href = event.detail.item.value;
-          });
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>COSCON 2026 Problems</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/themes/light.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.18.0/cdn/shoelace-autoloader.js"></script>
+  <style>
+    body { margin: 0 5% 1rem; padding: 0 5% 1rem; }
+    sl-badge[variant="purple"]::part(base) { background: #620080; color: #fff; border: 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary" aria-label="Main navigation">
+    <div class="container-fluid" id="navbar-placeholder"></div>
+  </nav>
+  <script>
+    fetch('./navbar.html')
+      .then(response => response.ok ? response.text() : '')
+      .then(html => {
+        const navbar = document.getElementById('navbar-placeholder');
+        navbar.innerHTML = html;
+        const dropdown = document.getElementById('archive-dropdown');
+        dropdown?.addEventListener('mouseenter', () => dropdown.show());
+        dropdown?.addEventListener('mouseleave', () => dropdown.hide());
+        dropdown?.addEventListener('sl-select', event => {
+          window.location.href = event.detail.item.value;
         });
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js" integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuqHAJz8+BrxE/N" crossorigin="anonymous"></script>
-
-      <br>
-
-    <center>
-        <img src="./Header.png" width="100%">
-    </center>
-        <br>
-
-    <h3>COSCON 2026 Problems</h3>
-    <p class="lead">To be released!</p>
-    Your Team ID should have been emailed to you. If you do not know your Team ID, please find us in person or ping us on Discord.
-    <br><br>
-    Each problem will require either submission of your solution source code to Codeforces, or
-    submission of the files/text comprising your solution to a Google Form. If you have any questions
-    about any problems or the competition in general, please direct them to the appropriate channel
-    in the COSCON 2026 Discord server.
-
-    <br><br>
-    <!--footer-->
-    <br>
-    <br>
+      });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js" integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuqHAJz8+BrxE/N" crossorigin="anonymous"></script>
+  <header class="my-4">
+    <img src="./Header.png" class="img-fluid w-100" alt="Princeton Computer Science Contest, Fall 2026">
+  </header>
+  <main>
+    <h1 class="h3">COSCON 2026 Problems</h1>
+    <p>There are <strong>12 problems</strong> worth <strong>246 points</strong> in total.</p>
+    <p>Sign in with your NetID and COSCON password to submit online and check scores in the <a href="https://coscon-teams-yox36uhdaq-uc.a.run.app/" target="_blank" rel="noopener">participant portal</a>.</p>
+    <section class="mt-4">
+      <h2 class="h4">Problem 1: Decrypting the Message [5 points]</h2>
+      <p>Tags: <sl-badge variant="warning" pill>Programming</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 2: AI-Secure Cryptography [15 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>General</sl-badge></p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 3: Lawnparties [15 points]</h2>
+      <p>Tags: <sl-badge variant="warning" pill>Programming</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 4: Amaze, amaze, amaze! [25 points]</h2>
+      <p>Tags: <sl-badge variant="purple" pill>Cryptography</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 5: LSB Radio [25 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>Capture the Flag</sl-badge></p>
+      <p>The LSB Radio website is offline.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 6: Predict the Energy! [20 points]</h2>
+      <p>Tags: <sl-badge variant="success" pill>Machine Learning</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+      <a class="btn btn-outline-success" href="./problems/resources6983345268434753/Larpons.zip" download>Download Larpons files (ZIP)</a>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 7: One max Too Many [23 points]</h2>
+      <p>Tags: <sl-badge variant="primary" pill>Theory</sl-badge></p>
+      <p>Pick up a paper copy of this problem in the theory room.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 8: An Introduction to Discrete Logarithm Cryptography [28 points]</h2>
+      <p>Tags: <sl-badge variant="primary" pill>Theory</sl-badge></p>
+      <p>Pick up a paper copy of this problem in the theory room.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 9: Snow Byte [20 points]</h2>
+      <p>Tags: <sl-badge variant="success" pill>Reinforcement Learning</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+      <a class="btn btn-outline-success" href="./problems/resources6983345268434753/connectk.zip" download>Download Connect K files (ZIP)</a>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem 10: Creating a Serialization Library via Reflection [30 points]</h2>
+      <p>Tags: <sl-badge variant="danger" pill>Systems</sl-badge></p>
+      <p>Please pick up a paper copy of this problem in the programming room.</p>
+      <sl-button variant="success" outline href="https://github.com/benaepli/prism-coscon" target="_blank" rel="noopener">Prism tools and examples</sl-button>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem A: Fish Ponds [20 points]</h2>
+      <p>Tags: <sl-badge variant="neutral" pill>Trading</sl-badge></p>
+      <p>Live event starts at noon ET.</p>
+    </section>
+    <section class="mt-4">
+      <h2 class="h4">Problem B: Score Prediction [20 points]</h2>
+      <p>Tags: <sl-badge variant="purple" pill>Forecasting</sl-badge></p>
+      <p>This problem will be released later.</p>
+    </section>
+  </main>
+  <footer class="mt-5">
     <hr>
-    <center>
-        <img src="./Footer.png?v=2026-12-02" width="100%" alt="Princeton Computer Science Contest, Fall 2026. Contributors: Jane Street, Evergreen Statistical Trading, Citadel and Citadel Securities, D. E. Shaw &amp; Co., Susquehanna, Quadrature, Stevens Capital Management, and Princeton University Department of Mathematics.">
-    </center>
-
-    </body>
+    <img src="./Footer.png?v=2026-12-02" class="img-fluid w-100" alt="COSCON 2026 sponsors and contributors">
+  </footer>
+</body>
 </html>
