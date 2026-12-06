@@ -90,6 +90,11 @@
                 }
                 if (!response.ok) throw new Error("Scores unavailable");
                 const {columns, standings} = await response.json();
+                const previewTeam = "TEAM-000";
+                const showPreviewTeam = !standings.some(({team}) => team === previewTeam);
+                if (showPreviewTeam) {
+                    standings.push({rank: "—", team: previewTeam, scores: columns.map(() => ""), points: "0"});
+                }
                 const heading = document.createElement("tr");
                 for (const value of ["Rank", "Team ID", ...columns, "Total"]) {
                     const cell = document.createElement("th");
@@ -115,7 +120,7 @@
                     });
                     updated.hidden = false;
                 }
-                status.textContent = standings.length ? "" : "No scored teams yet.";
+                status.textContent = showPreviewTeam ? "TEAM-000 is a test entry for this preview." : "";
             } catch {
                 status.textContent = table.hidden
                     ? "Standings will appear once scores are published."
