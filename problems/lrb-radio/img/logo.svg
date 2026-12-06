@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="LSB Radio 0.01 FM">
+  <circle cx="100" cy="100" r="96" fill="#f2c94c" stroke="#7b3fa8" stroke-width="6"/>
+  <circle cx="100" cy="100" r="74" fill="#e8553e"/>
+  <g fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round">
+    <path d="M60 78 a50 50 0 0 1 80 0"/>
+    <path d="M72 88 a34 34 0 0 1 56 0"/>
+    <path d="M84 98 a18 18 0 0 1 32 0"/>
+  </g>
+  <circle cx="100" cy="108" r="6" fill="#fff3c4"/>
+  <text x="100" y="146" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#fff3c4">LSB</text>
+  <text x="100" y="168" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff3c4" letter-spacing="2">0.01 FM</text>
+  <path id="arc" d="M30 100 a70 70 0 0 1 140 0" fill="none"/>
+  <text font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#7b3fa8" letter-spacing="3">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">RADIO</textPath>
+  </text>
+</svg>
