@@ -90,7 +90,9 @@
                 }
                 if (!response.ok) throw new Error("Scores unavailable");
                 const {columns, standings} = await response.json();
-                const rankedTeams = standings.filter(({team}) => team !== "TEAM-000");
+                const hiddenTeams = new Set(["TEAM-000", "TEAM-007"]);
+                const hiddenRanks = standings.filter(({team}) => hiddenTeams.has(team)).map(({rank}) => rank);
+                const rankedTeams = standings.filter(({team}) => !hiddenTeams.has(team));
                 const heading = document.createElement("tr");
                 const labels = columns.map(column => column === "Problem B: COSCON Score Prediction" ? "B" : column);
                 for (const value of ["Rank", "Team ID", "Team Name", ...labels, "Total"]) {
@@ -102,7 +104,8 @@
                 const rows = document.createDocumentFragment();
                 for (const {rank, team, team_name, scores, points} of rankedTeams) {
                     const row = document.createElement("tr");
-                    for (const value of [rank, team, team_name, ...scores, points]) {
+                    const displayRank = rank - hiddenRanks.filter(hiddenRank => hiddenRank < rank).length;
+                    for (const value of [displayRank, team, team_name, ...scores, points]) {
                         row.insertCell().textContent = value ?? "";
                     }
                     rows.append(row);
