@@ -89,11 +89,10 @@
                     throw new Error("Scores unavailable");
                 }
                 if (!response.ok) throw new Error("Scores unavailable");
-                const {columns, standings} = await response.json();
-                const previewTeam = "TEAM-000";
-                const showPreviewTeam = !standings.some(({team}) => team === previewTeam);
+                const {columns, standings, preview_team: previewTeam} = await response.json();
+                const showPreviewTeam = previewTeam && !standings.some(({team}) => team === previewTeam.team);
                 if (showPreviewTeam) {
-                    standings.push({rank: "—", team: previewTeam, scores: columns.map(() => ""), points: "0"});
+                    standings.push({...previewTeam, rank: "—"});
                 }
                 const heading = document.createElement("tr");
                 for (const value of ["Rank", "Team ID", ...columns, "Total"]) {
@@ -120,7 +119,9 @@
                     });
                     updated.hidden = false;
                 }
-                status.textContent = showPreviewTeam ? "TEAM-000 is a test entry for this preview." : "";
+                status.textContent = showPreviewTeam
+                    ? `${previewTeam.team} is an unranked test team.`
+                    : standings.length ? "" : "No scored teams yet.";
             } catch {
                 status.textContent = table.hidden
                     ? "Standings will appear once scores are published."
