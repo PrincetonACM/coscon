@@ -81,14 +81,18 @@
         function publicStandings(columns, standings) {
             const hiddenTeams = new Set(["TEAM-000", "TEAM-007"]);
             const problem6Column = columns.indexOf("6");
+            const displayDeductions = {"TEAM-043": 5};
             const visible = standings.filter(({team}) => !hiddenTeams.has(team)).map(entry => {
-                const excludedScore = entry.team === "TEAM-076" ? entry.scores[problem6Column] : null;
-                if (!Number(excludedScore)) return {...entry, displayPoints: entry.points};
+                const deduction = entry.team === "TEAM-076" ? entry.scores[problem6Column] : displayDeductions[entry.team];
+                if (!Number(deduction)) return {...entry, displayPoints: entry.points};
 
-                const precision = Math.max(2, ...[entry.points, excludedScore]
+                const precision = Math.max(2, ...[entry.points, deduction]
                     .map(value => String(value).split(".")[1]?.length ?? 0));
-                const displayPoints = (Number(entry.points) - Number(excludedScore)).toFixed(precision);
-                return {...entry, displayPoints, excludesProblem6: true};
+                const displayPoints = (Number(entry.points) - Number(deduction)).toFixed(precision);
+                const totalNote = entry.team === "TEAM-076"
+                    ? "Displayed total excludes Problem 6."
+                    : `Displayed total includes a ${deduction}-point deduction.`;
+                return {...entry, displayPoints, totalNote};
             }).sort((a, b) => Number(b.displayPoints) - Number(a.displayPoints) || a.rank - b.rank);
             let displayRank = 0;
             return visible.map((entry, index) => {
@@ -121,14 +125,14 @@
                     heading.append(cell);
                 }
                 const rows = document.createDocumentFragment();
-                for (const {displayRank, team, team_name, scores, displayPoints, excludesProblem6} of rankedTeams) {
+                for (const {displayRank, team, team_name, scores, displayPoints, totalNote} of rankedTeams) {
                     const row = document.createElement("tr");
                     for (const value of [displayRank, team, team_name, ...scores]) {
                         row.insertCell().textContent = value ?? "";
                     }
                     const total = row.insertCell();
                     total.textContent = displayPoints;
-                    if (excludesProblem6) total.title = "Displayed total excludes Problem 6.";
+                    if (totalNote) total.title = totalNote;
                     rows.append(row);
                 }
                 table.tHead.replaceChildren(heading);
